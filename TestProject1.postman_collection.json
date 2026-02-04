@@ -1,0 +1,425 @@
+{
+  "info": {
+    "_postman_id": "b90d8d5b-b28c-4b93-bff0-57bb6e1e4390",
+    "name": "TestProject1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "22406148"
+  },
+  "item": [
+    {
+      "name": "GetUsers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Verify response status is 200",
+              "pm.test(\"Response status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Parse response JSON and verify it has at least one node",
+              "pm.test(\"Response body has at least one node\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    ",
+              "    // Check if the response is an array",
+              "    if (Array.isArray(jsonData)) {",
+              "        pm.expect(jsonData.length, \"Expected array to have at least one element\").to.be.at.least(1);",
+              "    } ",
+              "    // Check if the response is an object",
+              "    else if (typeof jsonData === 'object' && jsonData !== null) {",
+              "        const propertyCount = Object.keys(jsonData).length;",
+              "        pm.expect(propertyCount, \"Expected object to have at least one property\").to.be.at.least(1);",
+              "    } ",
+              "    // Fail if response is neither array nor object",
+              "    else {",
+              "        pm.expect.fail(\"Response body is neither an array nor an object\");",
+              "    }",
+              "});",
+              "",
+              "// Test 1: Verify response status is 200",
+              "pm.test(\"Response status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Parse response JSON and verify it has at least one node",
+              "pm.test(\"Response body has at least one node\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    ",
+              "    // Check if the response is an array",
+              "    if (Array.isArray(jsonData)) {",
+              "        pm.expect(jsonData.length, \"Expected array to have at least one element\").to.be.at.least(1);",
+              "    } ",
+              "    // Check if the response is an object",
+              "    else if (typeof jsonData === 'object' && jsonData !== null) {",
+              "        const propertyCount = Object.keys(jsonData).length;",
+              "        pm.expect(propertyCount, \"Expected object to have at least one property\").to.be.at.least(1);",
+              "    } ",
+              "    // Fail if response is neither array nor object",
+              "    else {",
+              "        pm.expect.fail(\"Response body is neither an array nor an object\");",
+              "    }",
+              "});",
+              "/*",
+              "// Test 3: Verify response is an array",
+              "pm.test(\"Response is an array\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "});",
+              "",
+              "// Test 4: Verify schema for each user item in the array",
+              "pm.test(\"Each user item has valid schema\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    ",
+              "    jsonData.forEach((user, index) => {",
+              "        // Verify item is an object",
+              "        pm.expect(user, `Item at index ${index} should be an object`).to.be.an('object');",
+              "        ",
+              "        // Verify id is a number",
+              "        pm.expect(user).to.have.property('id');",
+              "        pm.expect(user.id, `id at index ${index} should be a number`).to.be.a('number');",
+              "        ",
+              "        // Verify name is a string",
+              "        pm.expect(user).to.have.property('name');",
+              "        pm.expect(user.name, `name at index ${index} should be a string`).to.be.a('string');",
+              "        ",
+              "        // Verify username is a string",
+              "        pm.expect(user).to.have.property('username');",
+              "        pm.expect(user.username, `username at index ${index} should be a string`).to.be.a('string');",
+              "        ",
+              "        // Verify email is a string",
+              "        pm.expect(user).to.have.property('email');",
+              "        pm.expect(user.email, `email at index ${index} should be a string`).to.be.a('string');",
+              "        ",
+              "        // Verify address is an object",
+              "        pm.expect(user).to.have.property('address');",
+              "        pm.expect(user.address, `address at index ${index} should be an object`).to.be.an('object');",
+              "        ",
+              "        // Verify phone is a string",
+              "        pm.expect(user).to.have.property('phone');",
+              "        pm.expect(user.phone, `phone at index ${index} should be a string`).to.be.a('string');",
+              "        ",
+              "        // Verify website is a string",
+              "        pm.expect(user).to.have.property('website');",
+              "        pm.expect(user.website, `website at index ${index} should be a string`).to.be.a('string');",
+              "        ",
+              "        // Verify company is an object",
+              "        pm.expect(user).to.have.property('company');",
+              "        pm.expect(user.company, `company at index ${index} should be an object`).to.be.an('object');",
+              "    });",
+              "});",
+              "*/"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/users",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create a Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Parse request and response bodies\r",
+              "const requestBody = JSON.parse(pm.request.body.raw);\r",
+              "const responseBody = pm.response.json();\r",
+              "\r",
+              "// Test 1: Verify status code is 201\r",
+              "pm.test(\"Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "// Test 2: Verify response is valid JSON\r",
+              "pm.test(\"Response is valid JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "// Test 3: Verify response contains title matching request body\r",
+              "pm.test(\"Response title matches request body\", function () {\r",
+              "    pm.expect(responseBody.title).to.eql(requestBody.title);\r",
+              "});\r",
+              "\r",
+              "// Test 4: Verify response contains body matching request body\r",
+              "pm.test(\"Response body matches request body\", function () {\r",
+              "    pm.expect(responseBody.body).to.eql(requestBody.body);\r",
+              "});\r",
+              "\r",
+              "// Test 5: Verify response contains userId matching request body\r",
+              "pm.test(\"Response userId matches request body\", function () {\r",
+              "    pm.expect(responseBody.userId).to.eql(requestBody.userId);\r",
+              "});\r",
+              "\r",
+              "// Test 6: Verify response contains id field of type number\r",
+              "pm.test(\"Response contains id field of type number\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"id\");\r",
+              "    pm.expect(responseBody.id).to.be.a(\"number\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Post from Postman\",\r\n    \"body\": \"This is a test post created using Postman\",\r\n    \"userId\": 1\r\n}\r\n\r\n\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/posts",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Petstore order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Assert the response status code is 200\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Extract 'id' as string from raw response to avoid JavaScript number precision loss\r",
+              "const responseText = pm.response.text();\r",
+              "const idMatch = responseText.match(/\"id\"\\s*:\\s*(\\d+)/);\r",
+              "if (idMatch && idMatch[1]) {\r",
+              "    pm.environment.set(\"orderId\", idMatch[1]);\r",
+              "}\r",
+              "const responseOrderId = idMatch ? idMatch[1] : null;\r",
+              "\r",
+              "// (Optional) verify the order id in response matches the one saved in env\r",
+              "pm.test(\"Order ID in response matches env value\", function () {\r",
+              "    const expectedOrderId = pm.environment.get(\"orderId\");\r",
+              "    pm.expect(responseOrderId).to.eql(expectedOrderId);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 0,\r\n  \"petId\": 0,\r\n  \"quantity\": 0,\r\n  \"shipDate\": \"2026-01-28T05:19:54.428Z\",\r\n  \"status\": \"placed\",\r\n  \"complete\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/store/order",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "store",
+            "order"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Petstore order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Assert the response status code is 200\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Extract 'id' from raw response as string to avoid precision loss\r",
+              "const responseText = pm.response.text();\r",
+              "const idMatch = responseText.match(/\"id\"\\s*:\\s*(\\d+)/);\r",
+              "const responseOrderId = idMatch ? idMatch[1] : null;\r",
+              "// Get orderId from the URL variable\r",
+              "const urlOrderId = pm.variables.get(\"orderId\"); // resolves {{orderId}}\r",
+              "\r",
+              "pm.test(`Order ID in response (${responseOrderId}) matches URL orderId (${urlOrderId})`, function () {\r",
+              "    pm.expect(responseOrderId).to.eql(String(urlOrderId));\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/store/order/{{orderId}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "store",
+            "order",
+            "{{orderId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Petstore order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/store/order/{{orderId}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "store",
+            "order",
+            "{{orderId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Petstore after delete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Assert the response status code is 200\r",
+              "pm.test(\"Status code is 404\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "const json2 = pm.response.json();\r",
+              "if (json2.message) {\r",
+              "    pm.test(\"Message: \" + json2.message, function () {\r",
+              "        pm.expect(json2.message).to.be.a(\"string\");\r",
+              "    });\r",
+              "}\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/store/order/{{orderId}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "store",
+            "order",
+            "{{orderId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
